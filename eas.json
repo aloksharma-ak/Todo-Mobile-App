@@ -1,0 +1,27 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": { "buildType": "apk" },         // Dev Client + APK
+      "ios": { "simulator": true }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },         // ✅ APK for easy install
+      "ios": { "simulator": true }               // ✅ iOS Simulator build
+    },
+    "production": {
+      "autoIncrement": true,
+      "android": { "buildType": "app-bundle" },  // ✅ AAB for Play Store
+      "ios": { "image": "latest" }               // ✅ TestFlight/App Store
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
